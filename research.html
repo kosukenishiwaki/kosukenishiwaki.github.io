@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://kosukenishiwaki.github.io/research.html">
+  <link rel="alternate" hreflang="en" href="https://kosukenishiwaki.github.io/research.html">
+  <link rel="alternate" hreflang="ja" href="https://kosukenishiwaki.github.io/ja/research.html">
+  <title>Research | Kosuke Nishiwaki</title>
+  <meta name="description" content="I use simulations to study how galaxy clusters accelerate cosmic rays and produce radio emission.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/electron-spectra.js"></script>
+  <script defer src="assets/spectrum.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/">Kosuke Nishiwaki</a>
+  <nav class="nav" aria-label="Main navigation"><a href="/">Home</a><a href="research.html" aria-current="page">Research</a><a href="profile.html">Profile</a><a href="publications.html">Publications</a><a href="others.html">Others</a><a href="ja/research.html" lang="ja" hreflang="ja">日本語</a></nav>
+</div></header>
+<main id="content">
+  <div class="intro">
+    <div class="wrap">
+      <h1>Research</h1>
+      <nav class="topics" aria-label="Research">
+        <a href="#acceleration">
+          <img src="assets/spectrum.png" alt="">
+          <span>Numerical modeling of cosmic-ray acceleration ↓</span>
+        </a>
+        <a href="#mhd">
+          <img src="assets/cluster.jpg" alt="">
+          <span>Cosmological MHD simulations ↓</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap">
+    <section id="acceleration" class="topic">
+      <div>
+        <span class="number">01 / CROMA</span>
+        <h2>Numerical modeling of cosmic-ray acceleration</h2>
+        <p>Cosmic rays are particles that travel through space at relativistic energies. We find them on scales ranging from the vicinity of Earth to entire galaxies and clusters of galaxies. Where and how do these particles reach such high energies?</p>
+        <p>In galaxy clusters, cosmic-ray electrons moving through magnetic fields produce diffuse radio emission known as radio halos and radio relics. I study how the brightness of this emission varies across a cluster and with frequency to trace the origins of cosmic rays and identify what accelerates them.</p>
+        <p>To connect theory with observations, I solve the Fokker–Planck equation numerically to track how the momentum distribution of cosmic rays evolves. My calculations treat cooling, second-order Fermi acceleration (reacceleration by turbulence), and hadronic interactions between cosmic-ray protons and the intracluster gas within a single framework.</p>
+        <p>My recent work focuses on large-scale parallel computing and GPU acceleration for CROMA, the Fokker–Planck solver I develop. I combine CROMA with cosmological simulations to produce high-resolution maps that predict how galaxy clusters appear at different wavelengths.</p>
+        <div class="links"><a href="https://github.com/kosukenishiwaki/croma-fp">CROMA ↗</a>
+          <a href="https://arxiv.org/abs/2610.36074">arXiv 2610.36074 ↗</a>
+          <a href="https://arxiv.org/abs/2408.13846">arXiv 2408.13846 ↗</a></div>
+      </div>
+      <figure>
+        <div class="spectrum" hidden>
+          <svg viewBox="-20 0 940 560" role="img" aria-label="Electron momentum spectrum" aria-describedby="spectrum-caption"></svg>
+          <div class="controls">
+            <button type="button"></button>
+            <input id="epoch" type="range" min="0" max="10" step="1" value="0" aria-label="Elapsed time">
+            <output for="epoch"></output>
+          </div>
+        </div>
+        <img src="assets/spectrum.png" width="906" height="526" alt="Electron momentum spectrum">
+        <figcaption id="spectrum-caption">Evolution of the electron spectrum for a magnetic field of 4 μG and an acceleration time of 0.3 Gyr</figcaption>
+      </figure>
+    </section>
+    <section id="mhd">
+      <div class="topic">
+        <div>
+          <span class="number">02 / Enzo</span>
+          <h2>Cosmological MHD simulations</h2>
+          <p>Colliding galaxy clusters are natural laboratories for studying how galaxies, dark matter and hot gas interact. In recent years, astronomers have used observations across the electromagnetic spectrum to trace how these components behave during a collision.</p>
+          <p>I use Enzo to simulate galaxy cluster collisions in a cosmological magnetohydrodynamic (MHD) framework and study nonthermal processes such as cosmic-ray acceleration and magnetic field amplification. I investigate whether particles accelerated by turbulence and shocks generated during these collisions can account for the radio emission observed in galaxy clusters and filaments of the cosmic web.</p>
+          <div class="links"><a href="https://arxiv.org/abs/2603.10187">arXiv 2603.10187 ↗</a></div>
+        </div>
+      </div>
+      <div class="maps">
+        <figure id="cluster">
+          <video controls playsinline muted preload="none" aria-labelledby="cluster-caption"
+            src="assets/cluster.mp4" poster="assets/cluster.jpg"></video>
+          <figcaption id="cluster-caption">Projected gas density</figcaption>
+        </figure>
+        <figure id="bridge">
+          <video controls playsinline muted preload="none" aria-labelledby="bridge-caption"
+            src="assets/bridge.mp4" poster="assets/bridge.jpg"></video>
+          <figcaption id="bridge-caption">Radio bridge at 140 MHz</figcaption>
+        </figure>
+        <figure id="shocks">
+          <video controls playsinline muted preload="none" aria-labelledby="shocks-caption"
+            src="assets/shocks.mp4" poster="assets/shocks.jpg"></video>
+          <figcaption id="shocks-caption">Kinetic energy flux through shocks</figcaption>
+        </figure>
+        <figure id="turbulence">
+          <video controls playsinline muted preload="none" aria-labelledby="turbulence-caption"
+            src="assets/turbulence.mp4" poster="assets/turbulence.jpg"></video>
+          <figcaption id="turbulence-caption">Turbulent energy transfer rate per unit volume</figcaption>
+        </figure>
+      </div>
+    </section>
+    <p class="more"><a href="publications.html">All publications →</a></p>
+  </div>
+</main>
+<footer><div class="wrap">Kosuke Nishiwaki · <a href="https://orcid.org/0000-0003-2370-0475">ORCID</a></div></footer>
+</body>
+</html>

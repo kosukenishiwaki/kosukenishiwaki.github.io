@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://kosukenishiwaki.github.io/ja/research.html">
+  <link rel="alternate" hreflang="en" href="https://kosukenishiwaki.github.io/research.html">
+  <link rel="alternate" hreflang="ja" href="https://kosukenishiwaki.github.io/ja/research.html">
+  <title>研究紹介 | 西脇公祐</title>
+  <meta name="description" content="銀河団で宇宙線はどう加速され、どこから電波が放たれるのか。数値シミュレーションを使って研究しています。">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/electron-spectra.js"></script>
+  <script defer src="../assets/spectrum.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">本文へ移動</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/ja/">西脇公祐</a>
+  <nav class="nav" aria-label="メインメニュー"><a href="/ja/">ホーム</a><a href="research.html" aria-current="page">研究紹介</a><a href="profile.html">CV</a><a href="publications.html">研究業績</a><a href="others.html">その他</a><a href="../research.html" lang="en" hreflang="en">English</a></nav>
+</div></header>
+<main id="content">
+  <div class="intro">
+    <div class="wrap">
+      <h1>研究紹介</h1>
+      <nav class="topics" aria-label="研究紹介">
+        <a href="#acceleration">
+          <img src="../assets/spectrum.png" alt="">
+          <span>宇宙線加速の数値計算 ↓</span>
+        </a>
+        <a href="#mhd">
+          <img src="../assets/cluster.jpg" alt="">
+          <span>宇宙論的MHDシミュレーション ↓</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap">
+    <section id="acceleration" class="topic">
+      <div>
+        <span class="number">01 / CROMA</span>
+        <h2>宇宙線加速の数値計算</h2>
+        <p>宇宙空間を相対論的な速度で飛び交う粒子を宇宙線と呼びます。宇宙線は地球の近くから、銀河、銀河団に至るまで、さまざまなスケールで見つかっています。これらの粒子は、どこで、どのようにして高エネルギーまで加速されるのでしょうか。</p>
+        <p>銀河団では、「電波ハロー」や「電波レリック」と呼ばれる、広がりをもった電波源が観測されています。この電波を放つのは、銀河団の磁場の中を運動する宇宙線電子です。私は、電波の明るさが場所や周波数によってどう変わるかを手がかりに、銀河団における宇宙線の起源と加速の仕組みを探っています。</p>
+        <p>観測と理論を結びつけるために、Fokker–Planck方程式を数値的に解き、宇宙線の運動量分布が時間とともにどう変化するかを計算しています。宇宙線の冷却や、乱流によって粒子が再びエネルギーを得る2次フェルミ加速（乱流再加速）に加え、宇宙線陽子が銀河団のガスと衝突して起こすハドロニック反応も、同じ枠組みで扱っています。</p>
+        <p>最近は、Fokker–Planck方程式を解く計算コード「CROMA」の大規模並列化とGPUによる高速化に取り組んでいます。CROMAを宇宙論的シミュレーションと組み合わせて、複数の波長で高解像度の放射マップを作成し、銀河団が波長ごとにどう見えるかを予測しています。</p>
+        <div class="links"><a href="https://github.com/kosukenishiwaki/croma-fp">CROMA ↗</a>
+          <a href="https://arxiv.org/abs/2610.36074">arXiv 2610.36074 ↗</a>
+          <a href="https://arxiv.org/abs/2408.13846">arXiv 2408.13846 ↗</a></div>
+      </div>
+      <figure>
+        <div class="spectrum" hidden>
+          <svg viewBox="-20 0 940 560" role="img" aria-label="電子の運動量スペクトル" aria-describedby="spectrum-caption"></svg>
+          <div class="controls">
+            <button type="button"></button>
+            <input id="epoch" type="range" min="0" max="10" step="1" value="0" aria-label="経過時間">
+            <output for="epoch"></output>
+          </div>
+        </div>
+        <img src="../assets/spectrum.png" width="906" height="526" alt="電子の運動量スペクトル">
+        <figcaption id="spectrum-caption">磁場強度4 μG、加速時間0.3 Gyrのときの電子スペクトルの進化</figcaption>
+      </figure>
+    </section>
+    <section id="mhd">
+      <div class="topic">
+        <div>
+          <span class="number">02 / Enzo</span>
+          <h2>宇宙論的MHDシミュレーション</h2>
+          <p>銀河団どうしの衝突は、銀河団を構成する銀河、ダークマター、高温ガスがどのように相互作用するかを調べる格好の実験場です。近年は、多波長観測を通じて、衝突の過程でそれぞれの成分がどう振る舞うかが盛んに研究されています。</p>
+          <p>私は、Enzo を用いた宇宙論的磁気流体力学（MHD）シミュレーションで銀河団の衝突を再現し、宇宙線の加速や磁場の増幅といった非熱的な現象を研究しています。衝突によって生じた乱流や衝撃波が引き起こす粒子加速が、銀河団や大規模構造フィラメントに見られる電波放射を説明できるかを調べています。</p>
+          <div class="links"><a href="https://arxiv.org/abs/2603.10187">arXiv 2603.10187 ↗</a></div>
+        </div>
+      </div>
+      <div class="maps">
+        <figure id="cluster">
+          <video controls playsinline muted preload="none" aria-labelledby="cluster-caption"
+            src="../assets/cluster.mp4" poster="../assets/cluster.jpg"></video>
+          <figcaption id="cluster-caption">ガスの投影密度</figcaption>
+        </figure>
+        <figure id="bridge">
+          <video controls playsinline muted preload="none" aria-labelledby="bridge-caption"
+            src="../assets/bridge.mp4" poster="../assets/bridge.jpg"></video>
+          <figcaption id="bridge-caption">140 MHzで見た電波の橋</figcaption>
+        </figure>
+        <figure id="shocks">
+          <video controls playsinline muted preload="none" aria-labelledby="shocks-caption"
+            src="../assets/shocks.mp4" poster="../assets/shocks.jpg"></video>
+          <figcaption id="shocks-caption">衝撃波を通過する運動エネルギーのフラックス</figcaption>
+        </figure>
+        <figure id="turbulence">
+          <video controls playsinline muted preload="none" aria-labelledby="turbulence-caption"
+            src="../assets/turbulence.mp4" poster="../assets/turbulence.jpg"></video>
+          <figcaption id="turbulence-caption">単位体積あたりの乱流エネルギーの輸送率</figcaption>
+        </figure>
+      </div>
+    </section>
+    <p class="more"><a href="publications.html">研究業績一覧 →</a></p>
+  </div>
+</main>
+<footer><div class="wrap">西脇公祐 · <a href="https://orcid.org/0000-0003-2370-0475">ORCID</a></div></footer>
+</body>
+</html>
